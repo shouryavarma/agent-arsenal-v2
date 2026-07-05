@@ -20,7 +20,8 @@
     "skills/eval-harness/SKILL.md"
   ],
   "plugin": [
-    "./plugins"
+    "./plugins",
+    "../ponytail/.opencode/plugins/ponytail.mjs"
   ],
   "skills": {
     "paths": [

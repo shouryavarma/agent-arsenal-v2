@@ -9,11 +9,13 @@ A unified stack combining three battle-tested tools:
 | System | What It Does | Origin |
 |--------|-------------|--------|
 | **ECC** | 90+ specialist agents for every dev task (planning, code review, testing, security, etc.) | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| **gstack** | 55 structured workflow skills (plan, design, QA, ship, investigate, iOS) | [garrytan/gstack](https://github.com/garrytan/gstack) |
 | **Ponytail** | Lazy senior dev philosophy — 54% less code, 100% safe | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 | **Scrapling** | Web scraping with anti-bot bypass (Cloudflare Turnstile, stealth browsing, adaptive parsing) | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) |
 
 **They work together automatically:**
 - ECC spawns the right specialist for the task
+- gstack provides structured review/ship/investigate workflows
 - Ponytail ensures the output is minimal (no over-engineering)
 - Scrapling handles any web scraping/crawling need
 
@@ -56,6 +58,22 @@ Only respond directly if no agent or skill applies. This is not optional.
 | **Web scraping, crawling, extract data** | **`scrapling-agent`** |
 | **Any site with Cloudflare/anti-bot** | **`scrapling-agent`** |
 | **Any code change in a language** | that language's `*-reviewer` |
+| Product critique, 10x framing | `gstack-office-hours` / `gstack-plan-ceo-review` |
+| Architecture lock, edge cases | `gstack-plan-eng-review` |
+| UI/UX audit, visual design | `gstack-design-review` |
+| DevEx/DX audit | `gstack-devex-review` |
+| Full spec from vague intent | `gstack-spec` |
+| Live browser QA, bug find+fix | `gstack-qa` |
+| Root-cause investigation | `gstack-investigate` |
+| Pre-landing PR review | `gstack-review` |
+| Ship/release management | `gstack-ship` |
+| Post-deploy canary monitoring | `gstack-canary` |
+| Performance regression detection | `gstack-benchmark` |
+| iOS device QA | `gstack-ios-qa` |
+| Security (OWASP/STRIDE) | `gstack-cso` |
+| Diagram / Mermaid | `gstack-diagram` |
+| PDF from markdown | `gstack-make-pdf` |
+| Context save/restore | `gstack-context-save` / `gstack-context-restore` |
 
 ---
 
@@ -86,6 +104,12 @@ Only respond directly if no agent or skill applies. This is not optional.
 | Any input/auth code | `security-reviewer` |
 | Build fails | `*-build-resolver` (auto-detect) |
 | Database/SQL changes | `database-reviewer` |
+| Vague product idea, no spec | `gstack-office-hours` or `gstack-plan-ceo-review` |
+| Visual UI audit requested | `gstack-design-review` |
+| Pre-ship PR review needed | `gstack-review` |
+| Bug with no clear cause | `gstack-investigate` |
+| Release/ship requested | `gstack-ship` |
+| iOS device testing needed | `gstack-ios-qa` |
 
 ### Build Resolvers (auto-detect on build failure)
 
@@ -127,17 +151,19 @@ Only respond directly if no agent or skill applies. This is not optional.
 - **Never** cut: input validation, error handling (data loss), security, accessibility, hardware calibration, user-requested features.
 - Non-trivial logic leaves ONE runnable check. Trivial one-liners need no test.
 
-### How ECC + Ponytail Work Together
+### How ECC + gstack + Ponytail Work Together
 
-| Situation | ECC | Ponytail |
-|-----------|-----|----------|
-| Feature request | `planner` designs it | Keeps plan minimal |
-| Code written | `*-reviewer` quality check | Catches bloat too |
-| Build fails | `*-build-resolver` fixes it | Fix is surgical |
-| User says "make this" | Right specialist spawns | Ladder applied first |
-| After code change | Language reviewer runs | Ponytail rules applied |
+| Situation | ECC | gstack | Ponytail |
+|-----------|-----|--------|----------|
+| Feature request | `planner` designs it | `office-hours` / `spec` for product framing | Keeps plan minimal |
+| Code written | `*-reviewer` quality check | `review` catches CI-blind bugs | Catches bloat too |
+| Build fails | `*-build-resolver` fixes it | — | Fix is surgical |
+| Vague requirement | `planner` scopes it | `spec` generates phased spec | Skip speculation |
+| Bug investigation | — | `investigate` root cause | Minimal fix |
+| Pre-ship checklist | `security-reviewer` | `ship` tests+reviews+PRs | Ship lazy version |
+| Visual design | — | `design-review` live browser | Question new components |
 
-**ECC without ponytail over-engineers. Ponytail without ECC cuts corners. Together: thorough AND minimal.**
+**ECC without ponytail over-engineers. Ponytail without ECC cuts corners. gstack bridges product thinking with delivery. Together: thorough, minimal, and product-aware.**
 
 ---
 
@@ -164,6 +190,13 @@ AI: Auto-detects stack → spawns appropriate `*-build-resolver`
    → Applies ponytail rules → minimal fix
 ```
 
+### Quick Example: Shipping a Feature (gstack)
+```
+User: "Ship the new payment feature"
+AI: Spawns `gstack-ship` → runs tests → `gstack-review` for PR
+   → Opens PR → `gstack-canary` monitors post-deploy health
+```
+
 ---
 
 ## 📚 Skills Reference
@@ -172,6 +205,7 @@ AI: Auto-detects stack → spawns appropriate `*-build-resolver`
 |--------|-------|----------|
 | **Web Scraping** | **Scrapling** | `skills/scrapling/SKILL.md` |
 | **Lazy Dev** | **Ponytail** | `skills/ponytail/SKILL.md` |
+| **gstack (55 skills)** | plan, design, QA, ship, investigate, browse iOS, retro, context | see `~/.claude/skills/gstack/AGENTS.md` |
 | React/Next.js | react-patterns, react-testing, react-performance | `skills/react-*/` |
 | Django | django-patterns, django-security, django-tdd | `skills/django-*/` |
 | Spring Boot | springboot-patterns, springboot-security, springboot-tdd | `skills/springboot-*/` |

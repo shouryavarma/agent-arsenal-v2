@@ -48,6 +48,8 @@ This is a **production-ready AI coding plugin** providing 67 specialized agents,
 | mle-reviewer | Production ML pipeline review | ML pipelines, evals, serving, monitoring, rollback |
 | typescript-reviewer | TypeScript/JavaScript code review | TypeScript/JavaScript projects |
 
+> **gstack (55 skills):** See `~/.claude/skills/gstack/AGENTS.md` for the full catalog of structured workflow skills — plan, design, QA, ship, investigate, browse, iOS QA, retro, context management, and more. gstack skills are available via the `skill` tool by name (e.g. `Skill('gstack-ship', ...)`). Intent mapping is in the global CLAUDE.md.
+
 ## Agent Orchestration
 
 Use agents proactively without user prompt:
@@ -59,6 +61,8 @@ Use agents proactively without user prompt:
 - Brownfield project onboarding → **spec-miner**
 - Autonomous loops / loop monitoring → **loop-operator**
 - Harness config reliability and cost → **harness-optimizer**
+
+**gstack skills** load via the `skill` tool (not Agent tool), triggered by intent per the global CLAUDE.md mapping. See `~/.claude/skills/gstack/AGENTS.md` for the full list.
 
 Use parallel execution for independent operations — launch multiple agents simultaneously.
 
